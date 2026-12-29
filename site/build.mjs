@@ -79,7 +79,7 @@ const page = (l, t, up) => `<!doctype html>
   </div>
 </div>
 <div class="rest">
-  <section id="film"><h2>${t.fH}</h2><video controls playsinline preload="none" poster="${up}film-${l}.jpg" src="${up}film-${l}.mp4" aria-label="${t.fA}"></video></section>
+  <section id="film"><h2>${t.fH}</h2><video data-sonido controls muted playsinline preload="none" poster="${up}film-${l}.jpg" src="${up}film-${l}.mp4" aria-label="${t.fA}"></video></section>
   <section><h2>${t.aH}</h2><p class="lead">${t.aP}</p><div class="asked">
     <figure><blockquote cite="${ISSUES}3">${t.q1}</blockquote><figcaption><a href="${ISSUES}3">${t.q1by}</a></figcaption><p>${t.a1}</p><figcaption>${t.a1n}</figcaption></figure>
     <figure><blockquote cite="${ISSUES}44">${t.q2}</blockquote><figcaption><a href="${ISSUES}44">${t.q2by}</a></figcaption><p>${t.a2}</p></figure></div></section>
@@ -88,6 +88,7 @@ const page = (l, t, up) => `<!doctype html>
   <footer><span>${t.by} <a href="https://eyver.top/">eyvercc</a></span><a href="${REPO}/blob/main/LICENSE">MIT</a><a href="${up}gabarito-OFL.txt">${t.thanks}</a><a href="${up}liquid-glass-LICENSE.txt">Liquid Glass, MIT</a><a href="${REPO}/blob/main/README${l === 'es' ? '-ES' : ''}.md#${l === 'es' ? 'agradecimientos' : 'acknowledgements'}">${t.music}</a></footer>
 </div>
 </main>
+<script src="${up}autoplay.js" data-acento="#8fb2ff" data-icono="#ffffff" data-fondo="#0b1226" defer></script>
 <script type="module" src="${up}page.js"></script>
 </body>
 </html>
@@ -97,5 +98,5 @@ mkdirSync(at('docs/es/'), { recursive: true });
 writeFileSync(at('docs/index.html'), page('en', T.en, ''));
 writeFileSync(at('docs/es/index.html'), page('es', T.es, '../'));
 writeFileSync(at('docs/.nojekyll'), '');
-for (const f of ['page.js', 'glass.js', 'style.css', 'liquid-glass-LICENSE.txt']) copyFileSync(at('site/' + f), at('docs/' + f));
+for (const f of ['page.js', 'autoplay.js', 'glass.js', 'style.css', 'liquid-glass-LICENSE.txt']) copyFileSync(at('site/' + f), at('docs/' + f));
 for (const f of ['ui/jay.js', 'ui/sound.js', 'ui/gabarito.woff2', 'ui/gabarito-OFL.txt', 'lib/links.js']) copyFileSync(at('extension/' + f), at('docs/' + f.split('/')[1]));
