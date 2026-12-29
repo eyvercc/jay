@@ -48,7 +48,7 @@
   "message": "Pega cualquier texto con enlaces"
  },
  "where": {
-  "message": "Busca entre las tuyas o pega un enlace o ID"
+  "message": "Busca entre las tuyas o pega enlaces o ID"
  },
  "pick": {
   "message": "Convertir un archivo .crx en ZIP"
@@ -111,7 +111,7 @@
   "message": "Guardar esta extensión en CRX"
  },
  "yours": {
-  "message": "Instaladas"
+  "message": "Instaladas · Ctrl o Shift para elegir varias"
  },
  "by_hand": {
   "message": "No viene de una tienda"
@@ -121,5 +121,14 @@
  },
  "save_as": {
   "message": "Guardar $1 en $2"
+ },
+ "cracking_many": {
+  "message": "Picoteando $1…"
+ },
+ "cracked_many": {
+  "message": "¡Abiertas! $1 en Descargas."
+ },
+ "lost": {
+  "message": "$1 no salieron."
  }
 }

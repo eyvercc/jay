@@ -77,6 +77,7 @@ Copiar los enlaces de tus pestañas, abrir una lista de ellos y mirar dentro de 
 **Abrir: guardar extensiones**
 - **Las que ya tienes:** una lista de tus extensiones instaladas, con un botón ZIP y otro CRX en cada una. Escribe para buscar. Baja la versión que la tienda tiene hoy.
 - **Desde la tienda:** abre una extensión en la Chrome Web Store y guárdala en un ZIP que puedes leer, o en el CRX original. También sirve pegar el enlace o el ID.
+- **Varias a la vez:** pega un lote de enlaces o ID, o elige filas con Ctrl y Shift, y guárdalas todas en el mismo formato. Las de Edge salen siempre en CRX.
 - **Tienda de Edge:** se guarda en CRX.
 - **Convertir un archivo:** pasa a ZIP un `.crx` que ya tengas, en tu computador.
 - **Con el clic derecho** en una página de la tienda.

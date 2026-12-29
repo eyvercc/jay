@@ -1,7 +1,7 @@
 import * as jay from '../ui/jay.js';
 import { play } from '../ui/sound.js';
 import { find, arrange, write } from '../lib/links.js';
-import { target, unwrap, fileName, storeOf } from '../lib/crx.js';
+import { target, targets, unwrap, fileName, storeOf } from '../lib/crx.js';
 
 // A page could put this file in a frame of its own to steal clicks: only the frame the worker just opened may run.
 const floating = window !== top;
@@ -44,6 +44,29 @@ function filter(text) {
   document.querySelector('#crack h2').textContent = shown || !mine.length ? t('yours') : t('none_found');
 }
 
+// What the big buttons save: the rows picked plus the links pasted, once each.
+const picked = new Set();
+let anchor = 0;
+const chosen = () => {
+  const pasted = targets($('where').value).map(x => ({ ...x, name: mine.find(m => m.id === x.id)?.name || x.name || (x.id === store?.id ? here.title : '') }));
+  return [...new Map([...mine.filter(x => picked.has(x.id)), ...pasted].map(({ id, store, name }) => [store + id, { id, store, name }])).values()];
+};
+
+// Like a file list: click picks one, Ctrl adds or removes, Shift picks up to here, Ctrl+Shift adds that stretch.
+function pick(i, { ctrl, shift }) {
+  if (shift) {
+    if (!ctrl) picked.clear();
+    for (let k = Math.min(anchor, i); k <= Math.max(anchor, i); k++) if (mine[k].store && !$('list').children[k].hidden) picked.add(mine[k].id);
+  } else {
+    const had = picked.has(mine[i].id), only = had && picked.size === 1;
+    if (!ctrl) picked.clear();
+    if (ctrl ? had : only) picked.delete(mine[i].id); else picked.add(mine[i].id);
+    anchor = i;
+  }
+  sound('tap');
+  refresh();
+}
+
 let mode, sure = false;
 function show(next) {
   mode = next;
@@ -64,15 +87,17 @@ const toOpen = () => { const o = options(); return arrange(find($('text').value,
 
 async function refresh() {
   sure = false;
-  const tabs = (await gathered()).length, links = toOpen().length, where = target($('where').value);
+  const tabs = (await gathered()).length, links = toOpen().length, pasted = targets($('where').value), items = chosen();
   $('copy').textContent = count('copy', tabs);
   $('copy').disabled = !tabs;
   $('open').textContent = links ? count('open', links) : t('open_none');
   $('open').disabled = !links;
-  $('found').hidden = !where;
-  $('zip').disabled = where?.store === 'edge';
+  $('found').hidden = !items.length;
+  for (const f of ['zip', 'crx']) $(f).textContent = f.toUpperCase() + (items.length > 1 ? ` · ${items.length}` : '');
+  $('zip').disabled = items.every(x => x.store === 'edge');
   $('crx').disabled = false;
-  filter(where ? '' : $('where').value);
+  [...$('list').children].forEach((row, i) => row.setAttribute('aria-selected', picked.has(mine[i].id)));
+  filter(pasted.length ? '' : $('where').value);
 }
 
 // Some sites forbid the clipboard to every frame; the old command still works there.
@@ -107,22 +132,26 @@ $('open').onclick = async () => {
   refresh();
 };
 
-async function save(where, format, title, buttons) {
+async function save(items, format, buttons) {
   buttons.forEach(b => { b.disabled = true; });
-  say('cracking');
-  const { error } = await chrome.runtime.sendMessage({ do: 'crack', target: where, format, title });
-  if (error) { sound('error'); say(error === 'unavailable' ? 'unavailable' : 'failed'); }
-  else { sound('save'); say('cracked', format.toUpperCase()); jay.crack(svg, format.toUpperCase()); }
-  buttons.forEach(b => { b.disabled = b.dataset.format === 'zip' && where.store === 'edge'; });
+  if (items.length > 1) say('cracking_many', items.length); else say('cracking');
+  const { value, error } = await chrome.runtime.sendMessage({ do: 'crack', items, format });
+  const lost = value?.errors.length ?? items.length;
+  if (error || lost === items.length) { sound('error'); say(value?.errors[0] === 'unavailable' ? 'unavailable' : 'failed'); }
+  else {
+    sound('save');
+    if (items.length === 1) say('cracked', items[0].store === 'edge' ? 'CRX' : format.toUpperCase());
+    else $('say').textContent = t('cracked_many', value.saved) + (lost ? ' ' + t('lost', lost) : '');
+    jay.crack(svg, format.toUpperCase());
+  }
+  buttons.forEach(b => { b.disabled = b.dataset.format === 'zip' && items[0].store === 'edge'; });
+  refresh();
 }
 
-for (const format of ['zip', 'crx']) $(format).onclick = () => {
-  const where = target($('where').value);
-  save(where, format, where.id === store?.id ? here.title : mine.find(x => x.id === where.id)?.name ?? '', [$('zip'), $('crx')]);
-};
+for (const format of ['zip', 'crx']) $(format).onclick = () => save(chosen(), format, [$('zip'), $('crx')]);
 
 // One row per installed extension; the ones a store can't hand over go last, without buttons.
-for (const x of mine) {
+for (const [i, x] of mine.entries()) {
   const row = document.createElement('li'), icon = new Image(32, 32), text = document.createElement('div'), name = document.createElement('b'), note = document.createElement('small');
   icon.alt = '';
   icon.src = `chrome://extension-icon/${x.id}/48/0`;
@@ -130,14 +159,18 @@ for (const x of mine) {
   note.textContent = x.store ? x.version : t('by_hand');
   text.append(name, note);
   row.append(icon, text);
+  row.role = 'row';
   if (x.store) {
+    row.tabIndex = 0;
+    row.onclick = e => e.target.closest('button') || pick(i, { ctrl: e.ctrlKey || e.metaKey, shift: e.shiftKey });
+    row.onkeydown = e => { if (e.key === ' ' && e.target === row) { e.preventDefault(); pick(i, { ctrl: true, shift: e.shiftKey }); } };
     const buttons = ['zip', 'crx'].map(format => {
       const b = document.createElement('button');
       b.textContent = format.toUpperCase();
       b.dataset.format = format;
       b.disabled = format === 'zip' && x.store === 'edge';
       b.setAttribute('aria-label', t('save_as', x.name, format.toUpperCase()));
-      b.onclick = () => save({ id: x.id, store: x.store }, format, x.name, buttons);
+      b.onclick = () => save([{ id: x.id, store: x.store, name: x.name }], format, buttons);
       return b;
     });
     row.append(...buttons);

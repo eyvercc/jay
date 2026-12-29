@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { find, arrange, write } from '../extension/lib/links.js';
-import { target, address, unwrap, fileName, storeOf } from '../extension/lib/crx.js';
+import { target, targets, address, unwrap, fileName, storeOf } from '../extension/lib/crx.js';
 
 const urls = (s, o) => find(s, o).map(i => i.url ?? '?' + i.query);
 const ID = 'ddkjiahejlhfcafbddmgiahcphecmpfh';
@@ -37,6 +37,13 @@ test('knows where an installed extension came from', () => {
   assert.equal(storeOf('https://edge.microsoft.com/extensionwebstorebase/v1/crx'), 'edge');
   assert.equal(storeOf('https://evil.com/clients2.google.com'), null);
   assert.equal(storeOf(undefined), null);
+});
+test('reads a pasted batch once each', () => {
+  const other = 'a'.repeat(32), l = targets(`https://chromewebstore.google.com/detail/ublock-lite/${ID}?hl=es\n${ID}, ${other}\nhola https://microsoftedge.microsoft.com/addons/detail/x/${other}`);
+  assert.deepEqual(l.map(x => x.store + x.id), ['chrome' + ID, 'chrome' + other, 'edge' + other]);
+  assert.equal(targets(`https://chromewebstore.google.com/detail/ublock-lite/${ID}`)[0].name, 'ublock-lite');
+  assert.equal(targets(`https://chromewebstore.google.com/detail/${ID}`)[0].name, '');
+  assert.deepEqual(targets('just a name'), []);
 });
 test('unwraps CRX2 and CRX3 and refuses the rest', () => {
   const zip = [0x50, 0x4b, 3, 4, 9, 9, 9, 9], head = [0x43, 0x72, 0x32, 0x34];

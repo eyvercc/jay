@@ -48,7 +48,7 @@
   "message": "Paste any text with links"
  },
  "where": {
-  "message": "Search yours, or paste a store link or ID"
+  "message": "Search yours, or paste store links or IDs"
  },
  "pick": {
   "message": "Turn a .crx file into a ZIP"
@@ -111,7 +111,7 @@
   "message": "Save this extension as CRX"
  },
  "yours": {
-  "message": "Installed"
+  "message": "Installed · Ctrl or Shift to pick several"
  },
  "by_hand": {
   "message": "Not from a store"
@@ -121,5 +121,14 @@
  },
  "save_as": {
   "message": "Save $1 as $2"
+ },
+ "cracking_many": {
+  "message": "Pecking at $1…"
+ },
+ "cracked_many": {
+  "message": "Cracked! $1 are in Downloads."
+ },
+ "lost": {
+  "message": "$1 slipped."
  }
 }

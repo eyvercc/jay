@@ -77,6 +77,7 @@ Copying the links of your tabs, opening a list of them and looking inside an ext
 **Crack: save extensions**
 - **The ones you have:** a list of your installed extensions, with a ZIP and a CRX button on each. Type to search it. You get the version the store has today.
 - **From the store page:** open an extension in the Chrome Web Store and save it as a ZIP you can read, or as the original CRX. A pasted link or ID works too.
+- **Several at once:** paste a batch of store links or IDs, or pick rows with Ctrl and Shift, and save them all in one format. Edge ones always come as CRX.
 - **Edge Add-ons:** saved as CRX.
 - **Convert a file:** turn a `.crx` you already have into a ZIP, on your computer.
 - **From the right-click menu** on a store page.

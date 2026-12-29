@@ -15,10 +15,10 @@
     <button class="go" id="open"></button>
   </section>
   <section id="crack" hidden>
-    <input id="where" type="text" spellcheck="false" data-p="where">
-    <div class="two" id="found"><button class="go" id="zip">ZIP</button><button class="go alt" id="crx">CRX</button></div>
+    <textarea id="where" rows="1" spellcheck="false" data-p="where"></textarea>
     <h2 data-t="yours"></h2>
-    <ul id="list"></ul>
+    <ul id="list" role="grid" aria-multiselectable="true"></ul>
+    <div class="two" id="found"><button class="go" id="zip"></button><button class="go alt" id="crx"></button></div>
     <button class="file" id="pick" data-t="pick"></button><input type="file" id="file" accept=".crx" hidden>
   </section>
 </main>

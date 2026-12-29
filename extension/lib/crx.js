@@ -13,6 +13,16 @@ export function target(text) {
   return null;
 }
 
+/** Every extension named in a pasted batch, once each, with the name its address carries. */
+export function targets(text) {
+  const found = new Map();
+  for (const word of text.split(/[\s,;<>"']+/)) {
+    const where = target(word);
+    if (where) found.set(where.store + where.id, { ...where, name: word.match(/\/([^/]+)\/[a-p]{32}/)?.[1].replace(/^detail$/, '') ?? '' });
+  }
+  return [...found.values()];
+}
+
 /** Which store an installed extension updates from; null if it was loaded by hand or comes from elsewhere. */
 export const storeOf = updateUrl => ({ 'clients2.google.com': 'chrome', 'edge.microsoft.com': 'edge' })[URL.canParse(updateUrl ?? '') ? new URL(updateUrl).hostname : ''] ?? null;
 

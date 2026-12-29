@@ -26,7 +26,7 @@ chrome.contextMenus.onClicked.addListener(async ({ menuItemId, selectionText }, 
 // The popup closes as soon as it loses focus, so the long jobs live here.
 chrome.runtime.onMessage.addListener((m, sender, reply) => {
   if (sender.id !== chrome.runtime.id) return;
-  const job = { release: () => release(m.items, m.options), crack: () => crack(m.target, m.format, m.title) }[m.do];
+  const job = { release: () => release(m.items, m.options), crack: () => crackAll(m.items, m.format) }[m.do];
   if (!job) return;
   job().then(value => reply({ value }), e => reply({ error: e.message }));
   return true;
@@ -96,6 +96,13 @@ async function release(items, { lazy, group } = {}) {
   }
   if (group && ids.length) await chrome.tabGroups.update(await chrome.tabs.group({ tabIds: ids }), { title: 'Jay', color: 'blue' });
   return { opened: ids.length, failed };
+}
+
+async function crackAll(items, format) {
+  const queue = [...items], errors = [];
+  const work = async () => { for (let x; (x = queue.shift());) await crack(x, format, x.name).catch(e => errors.push(e.message)); };
+  await Promise.all([work(), work(), work(), work()]); // four at a time: fast, and only four packages in memory
+  return { saved: items.length - errors.length, errors };
 }
 
 async function crack(where, format, title) {
