@@ -5,8 +5,9 @@
 // · Arranca al quedar a la vista, con sonido si el navegador lo deja; si no, en silencio hasta el primer clic o tecla.
 // · Se pausa en cuanto la persona empieza a desplazarse y sigue cuando el video vuelve a quedar a la vista.
 // · En pantallas estrechas los mandos van arriba, para no tapar los subtítulos del video.
-// · No se puede pausar ni adelantar (orden del usuario, 2026-12-29): solo sonido y pantalla completa; la línea acompaña.
-//   Clic en el cuadro: da el sonido que el navegador negó, o lo vuelve a ver si ya terminó. Con «reducir movimiento» no arranca solo.
+// · Clic, espacio o tecla de medios: pausa y sigue. No se puede adelantar; la línea solo acompaña. Con «reducir movimiento» no arranca solo.
+//   El primer clic sobre un video que el navegador dejó mudo le da el sonido; si ya terminó, lo vuelve a ver.
+// · Solo para la web de cada producto: el portfolio lleva el video mudo y con flechas, sin este archivo (orden del usuario, 2026-12-29).
 // · Otra pieza de la página que mande sobre un video (un carrusel) usa window.reproductor.arrancar(v) y .pausar(v), y lo marca con data-ajeno para que no arranque solo.
 // Los estilos van en una hoja construida: la CSP de alguna web no admite <style>.
 (() => {
@@ -22,8 +23,7 @@
   const hoja = new CSSStyleSheet()
   hoja.replaceSync(`
 .rep{position:relative;width:100%;--rep:${ACENTO};--rep-icono:${ICONO};--rep-fondo:${FONDO}}
-.rep>video{cursor:default}
-.rep:is([data-quieto],[data-forzado])>video{cursor:pointer}
+.rep>video{cursor:pointer}
 .rep>video:focus-visible{outline:3px solid var(--rep);outline-offset:4px}
 .rep-velo{position:absolute;inset:auto 0 0;height:72px;pointer-events:none;border-radius:inherit;border-top-left-radius:0;border-top-right-radius:0;background:linear-gradient(#0000,#0000003d);opacity:0;transition:opacity .3s}
 .rep-linea{position:absolute;left:20px;right:20px;bottom:14px;height:4px;border-radius:9px;background:#ffffff47;box-shadow:0 0 0 .5px #0000002e,0 1px 6px #00000040;overflow:hidden;pointer-events:none;transition:height .3s cubic-bezier(.23,1,.32,1)}
@@ -172,7 +172,7 @@
     v.addEventListener('pause', () => {
       if (e.nuestro) e.nuestro = false
       else if (document.hidden) e.sigue = true
-      else if (!v.ended) v.play().catch(() => { e.parado = true; e.pintar() }) // lo paró una tecla de medios o el navegador: sigue
+      else if (!v.ended) e.parado = true // lo paró la persona, aquí o con una tecla de medios
       e.pintar(); avanza()
     })
     v.addEventListener('play', () => { e.parado = e.sigue = false; e.pintar() })
@@ -185,6 +185,7 @@
     const alterna = () => {
       if (v.paused) e.arrancar()
       else if (e.forzado && v.muted) e.sonar(false) // el primer clic pide el sonido que el navegador negó
+      else v.pause()
     }
     // En captura y sin seguir: la página que también escuchaba el clic no lo repite.
     v.addEventListener('click', ev => { ev.stopImmediatePropagation(); alterna() }, true)
@@ -258,8 +259,8 @@
   }
   addEventListener('click', permiso, true); addEventListener('keydown', permiso, true)
 
-  // Las teclas de medios y la pantalla de bloqueo tampoco pausan ni adelantan.
-  for (const k of ['pause', 'stop', 'seekto', 'seekbackward', 'seekforward']) try { navigator.mediaSession?.setActionHandler(k, () => {}) } catch {}
+  // Las teclas de medios y la pantalla de bloqueo no adelantan.
+  for (const k of ['stop', 'seekto', 'seekbackward', 'seekforward']) try { navigator.mediaSession?.setActionHandler(k, () => {}) } catch {}
   window.reproductor = {
     arrancar(v) { videos.get(v)?.arrancar() },
     pausar(v) { const e = videos.get(v); if (e) { e.pausar(); e.sigue = false } },
