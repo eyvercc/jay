@@ -1,0 +1,113 @@
+{
+ "description": {
+  "message": "Every link under one wing: copy the links of all your tabs, open many at once and save extensions as ZIP or CRX."
+ },
+ "gather": {
+  "message": "Gather"
+ },
+ "release": {
+  "message": "Release"
+ },
+ "crack": {
+  "message": "Crack"
+ },
+ "say_gather": {
+  "message": "Hungry for links."
+ },
+ "say_release": {
+  "message": "Ready to let them fly."
+ },
+ "say_crack": {
+  "message": "Got a nut to crack?"
+ },
+ "all": {
+  "message": "All windows"
+ },
+ "markdown": {
+  "message": "Markdown"
+ },
+ "unique": {
+  "message": "No repeats"
+ },
+ "lazy": {
+  "message": "Load when seen"
+ },
+ "group": {
+  "message": "Group them"
+ },
+ "reverse": {
+  "message": "Reverse"
+ },
+ "shuffle": {
+  "message": "Shuffle"
+ },
+ "search": {
+  "message": "Search the rest"
+ },
+ "paste": {
+  "message": "Paste any text with links"
+ },
+ "where": {
+  "message": "Store link or extension ID"
+ },
+ "pick": {
+  "message": "Turn a .crx file into a ZIP"
+ },
+ "copy": {
+  "message": "Copy $1 links"
+ },
+ "copy_one": {
+  "message": "Copy $1 link"
+ },
+ "open": {
+  "message": "Open $1 links"
+ },
+ "open_one": {
+  "message": "Open $1 link"
+ },
+ "open_none": {
+  "message": "No links yet"
+ },
+ "sure": {
+  "message": "Open all $1? Click again"
+ },
+ "gathered": {
+  "message": "Gulp! $1 links copied."
+ },
+ "gathered_one": {
+  "message": "Gulp! $1 link copied."
+ },
+ "released": {
+  "message": "Off they go: $1 tabs."
+ },
+ "released_one": {
+  "message": "Off it goes: $1 tab."
+ },
+ "refused": {
+  "message": "Chrome refused $1."
+ },
+ "cracking": {
+  "message": "Pecking at it…"
+ },
+ "cracked": {
+  "message": "Cracked! Your $1 is in Downloads."
+ },
+ "unavailable": {
+  "message": "The store won't hand that one over."
+ },
+ "not_crx": {
+  "message": "That's not a CRX file."
+ },
+ "failed": {
+  "message": "That one slipped. Try again."
+ },
+ "menu_release": {
+  "message": "Open the links in the selection"
+ },
+ "menu_zip": {
+  "message": "Save this extension as ZIP"
+ },
+ "menu_crx": {
+  "message": "Save this extension as CRX"
+ }
+}
