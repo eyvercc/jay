@@ -205,7 +205,7 @@ node --test test/*.test.mjs
 - 灵感来自 [Open Multiple URLs](https://github.com/htrinter/Open-Multiple-URLs)、Copy All URLs (Free) 和 [CRX Extractor/Downloader](https://chromewebstore.google.com/detail/crx-extractordownloader/ajkhmmldknmfjnmeedkbkkojgobmljda)。Jay 的代码从零编写，不包含它们的任何代码。
 - 字体：[Gabarito](https://github.com/naipefoundry/gabarito)，[OFL](extension/ui/gabarito-OFL.txt)。
 - 网站的玻璃导航栏改编自 tombanaszek1-sketch 的 liquid-glass，[MIT](docs/liquid-glass-LICENSE.txt)。
-- 影片音乐：Beat Mekanik 的[《Life is Good》](https://freemusicarchive.org/music/beat-mekanik/single/life-is-good/)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，已剪短并混入音效。
+- 影片音乐：[Kevin MacLeod](https://incompetech.com/music/royalty-free/) 的《The Forest and the Trees》，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，经过剪辑并混入音效。旁白由 [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) 生成。
 
 ## 星标历史
 

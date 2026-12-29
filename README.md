@@ -203,7 +203,7 @@ Bug reports, ideas and fixes are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md
 - Inspired by [Open Multiple URLs](https://github.com/htrinter/Open-Multiple-URLs), Copy All URLs (Free) and [CRX Extractor/Downloader](https://chromewebstore.google.com/detail/crx-extractordownloader/ajkhmmldknmfjnmeedkbkkojgobmljda). Jay's code was written from scratch and includes none of theirs.
 - Font: [Gabarito](https://github.com/naipefoundry/gabarito), [OFL](extension/ui/gabarito-OFL.txt).
 - The glass bar of the website is adapted from liquid-glass, by tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt).
-- Film music: [“Life is Good”](https://freemusicarchive.org/music/beat-mekanik/single/life-is-good/) by Beat Mekanik, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened and mixed with sound effects.
+- Film music: “The Forest and the Trees” by [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), edited and mixed with sound effects. Narration made with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS).
 
 ## Star History
 

@@ -203,7 +203,7 @@ Los avisos de fallos, las ideas y los arreglos son bienvenidos: lee [CONTRIBUTIN
 - Inspirada en [Open Multiple URLs](https://github.com/htrinter/Open-Multiple-URLs), Copy All URLs (Free) y [CRX Extractor/Downloader](https://chromewebstore.google.com/detail/crx-extractordownloader/ajkhmmldknmfjnmeedkbkkojgobmljda). El código de Jay se escribió desde cero y no incluye nada del suyo.
 - Letra: [Gabarito](https://github.com/naipefoundry/gabarito), [OFL](extension/ui/gabarito-OFL.txt).
 - La barra de vidrio de la web está adaptada de liquid-glass, de tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt).
-- Música del video: [«Life is Good»](https://freemusicarchive.org/music/beat-mekanik/single/life-is-good/), de Beat Mekanik, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), acortada y mezclada con efectos de sonido.
+- Música del video: «The Forest and the Trees», de [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), editada y mezclada con efectos de sonido. Narración hecha con [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS).
 
 ## Historial de estrellas
 
