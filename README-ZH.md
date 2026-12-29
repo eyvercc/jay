@@ -77,6 +77,7 @@
 - **在网页上：** 选中文字，右键选择 **Open the links in the selection**。
 
 **敲开（Crack）：保存扩展**
+- **已安装的扩展：** 列出你已安装的扩展，每个都有 ZIP 和 CRX 按钮，输入即可搜索。下载的是商店当前的版本。
 - **在商店页面：** 打开 Chrome 应用商店里的扩展，保存为可以查看的 ZIP，或原始 CRX。也可以粘贴链接或 ID。
 - **Edge 加载项：** 保存为 CRX。
 - **转换文件：** 在你的电脑上把已有的 `.crx` 转为 ZIP。
@@ -134,7 +135,8 @@
 | **复制所有窗口的链接** | 先开启 **All windows** |
 | **打开一串链接** | **Release**，粘贴文本，点击 **Open links** |
 | **打开网页文字中的链接** | 选中文字，右键 → **Open the links in the selection** |
-| **保存扩展** | 打开它的商店页面，按 `Alt+J`，点击 **ZIP** 或 **CRX** |
+| **保存已安装的扩展** | **Crack**，点击名称旁的 **ZIP** 或 **CRX** |
+| **保存未安装的扩展** | 打开它的商店页面，按 `Alt+J`，点击 **ZIP** 或 **CRX** |
 | **把 CRX 转为 ZIP** | **Crack** → **Turn a .crx file into a ZIP** |
 | **更改快捷键** | `chrome://extensions/shortcuts` |
 
@@ -170,6 +172,7 @@ node --test test/*.test.mjs
 | `tabGroups` | 为打开的标签页分组命名 |
 | `search` | 搜索不是链接的行 |
 | `storage` | 在你的电脑上记住选项和粘贴的文本 |
+| `management` | 列出已安装的扩展以便保存。Jay 不会停用、更改或删除它们 |
 | `downloads` | 保存 ZIP 或 CRX |
 | `contextMenus` | 右键菜单 |
 | `clients2.google.com`、`clients2.googleusercontent.com` | 从 Google 商店获取扩展 |

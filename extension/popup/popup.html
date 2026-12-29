@@ -1,6 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Jay</title><link rel="stylesheet" href="popup.css"></head>
 <body>
+<div id="shell">
 <div id="sky"></div>
 <p id="say" role="status" aria-live="polite"></p>
 <main>
@@ -15,10 +16,13 @@
   </section>
   <section id="crack" hidden>
     <input id="where" type="text" spellcheck="false" data-p="where">
-    <div class="two"><button class="go" id="zip">ZIP</button><button class="go alt" id="crx">CRX</button></div>
+    <div class="two" id="found"><button class="go" id="zip">ZIP</button><button class="go alt" id="crx">CRX</button></div>
+    <h2 data-t="yours"></h2>
+    <ul id="list"></ul>
     <button class="file" id="pick" data-t="pick"></button><input type="file" id="file" accept=".crx" hidden>
   </section>
 </main>
 <nav role="tablist"><i></i><button role="tab" data-go="gather" data-t="gather"></button><button role="tab" data-go="release" data-t="release"></button><button role="tab" data-go="crack" data-t="crack"></button></nav>
+</div>
 <script type="module" src="popup.js"></script>
 </body></html>

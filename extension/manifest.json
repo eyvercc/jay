@@ -1,16 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Jay",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "__MSG_description__",
   "default_locale": "en",
   "minimum_chrome_version": "116",
   "homepage_url": "https://eyvercc.github.io/jay/",
-  "permissions": ["tabs", "tabGroups", "storage", "downloads", "contextMenus", "search"],
+  "permissions": ["tabs", "tabGroups", "storage", "downloads", "contextMenus", "search", "management"],
   "host_permissions": ["https://clients2.google.com/service/update2/crx*", "https://clients2.googleusercontent.com/crx/*"],
   "background": { "service_worker": "bg/worker.js", "type": "module" },
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
   "action": { "default_popup": "popup/popup.html", "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" } },
   "commands": { "_execute_action": { "suggested_key": { "default": "Alt+J" } } },
-  "content_security_policy": { "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://clients2.google.com https://clients2.googleusercontent.com" }
+  "content_security_policy": { "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: chrome://extension-icon; connect-src https://clients2.google.com https://clients2.googleusercontent.com" }
 }

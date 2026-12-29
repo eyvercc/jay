@@ -75,6 +75,7 @@ Copiar los enlaces de tus pestañas, abrir una lista de ellos y mirar dentro de 
 - **Desde la página:** selecciona texto, haz clic derecho y elige **Abrir los enlaces seleccionados**.
 
 **Abrir: guardar extensiones**
+- **Las que ya tienes:** una lista de tus extensiones instaladas, con un botón ZIP y otro CRX en cada una. Escribe para buscar. Baja la versión que la tienda tiene hoy.
 - **Desde la tienda:** abre una extensión en la Chrome Web Store y guárdala en un ZIP que puedes leer, o en el CRX original. También sirve pegar el enlace o el ID.
 - **Tienda de Edge:** se guarda en CRX.
 - **Convertir un archivo:** pasa a ZIP un `.crx` que ya tengas, en tu computador.
@@ -130,9 +131,10 @@ Cambia los archivos de la carpeta por los del ZIP nuevo y pulsa recargar en `chr
 | --- | --- |
 | **Copiar los enlaces de tus pestañas** | `Alt+J` → **Recoger** → **Copiar enlaces** |
 | **Copiarlos de todas las ventanas** | Activa antes **Todas las ventanas** |
-| **Abrir una lista de enlaces** | **Soltar**, pega el texto y pulsa **Abrir enlaces** |
+| **Abrir una lista de enlaces** | **Soltar**, pega el texto y pulsa **Soltar enlaces** |
 | **Abrir los enlaces del texto de una página** | Selecciónalo, clic derecho → **Abrir los enlaces seleccionados** |
-| **Guardar una extensión** | Abre su página en la tienda, `Alt+J`, y pulsa **ZIP** o **CRX** |
+| **Guardar una extensión que tienes** | **Abrir**, y pulsa **ZIP** o **CRX** junto a su nombre |
+| **Guardar una que no tienes** | Abre su página en la tienda, `Alt+J`, y pulsa **ZIP** o **CRX** |
 | **Convertir un CRX en ZIP** | **Abrir** → **Convertir un archivo .crx en ZIP** |
 | **Cambiar el atajo** | `chrome://extensions/shortcuts` |
 
@@ -168,6 +170,7 @@ node --test test/*.test.mjs
 | `tabGroups` | Poner nombre al grupo de las pestañas que abre |
 | `search` | Buscar las líneas que no son enlaces |
 | `storage` | Recordar tus opciones y el texto que pegaste, en tu computador |
+| `management` | Mostrar tus extensiones instaladas para guardarlas. Jay nunca las apaga, cambia ni quita |
 | `downloads` | Guardar el ZIP o el CRX |
 | `contextMenus` | El menú del clic derecho |
 | `clients2.google.com`, `clients2.googleusercontent.com` | Traer la extensión de la tienda de Google |

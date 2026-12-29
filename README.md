@@ -75,6 +75,7 @@ Copying the links of your tabs, opening a list of them and looking inside an ext
 - **From the page:** select text, right-click and choose **Open the links in the selection**.
 
 **Crack: save extensions**
+- **The ones you have:** a list of your installed extensions, with a ZIP and a CRX button on each. Type to search it. You get the version the store has today.
 - **From the store page:** open an extension in the Chrome Web Store and save it as a ZIP you can read, or as the original CRX. A pasted link or ID works too.
 - **Edge Add-ons:** saved as CRX.
 - **Convert a file:** turn a `.crx` you already have into a ZIP, on your computer.
@@ -132,7 +133,8 @@ Replace the files in the folder with those of the new ZIP and press reload in `c
 | **Copy them from every window** | Turn on **All windows** first |
 | **Open a list of links** | **Release**, paste the text and press **Open links** |
 | **Open the links in a page's text** | Select it, right-click → **Open the links in the selection** |
-| **Save an extension** | Open its store page, `Alt+J`, and press **ZIP** or **CRX** |
+| **Save an extension you have** | **Crack**, and press **ZIP** or **CRX** next to its name |
+| **Save one you don't have** | Open its store page, `Alt+J`, and press **ZIP** or **CRX** |
 | **Turn a CRX into a ZIP** | **Crack** → **Turn a .crx file into a ZIP** |
 | **Change the shortcut** | `chrome://extensions/shortcuts` |
 
@@ -168,6 +170,7 @@ node --test test/*.test.mjs
 | `tabGroups` | Name the group of the tabs it opens |
 | `search` | Search the lines that are not links |
 | `storage` | Remember your options and the text you pasted, on your computer |
+| `management` | List your installed extensions so you can save them. Jay never turns them off, changes them or removes them |
 | `downloads` | Save the ZIP or CRX |
 | `contextMenus` | The right-click menu |
 | `clients2.google.com`, `clients2.googleusercontent.com` | Get the extension from Google's store |

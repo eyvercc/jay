@@ -48,7 +48,7 @@
   "message": "Paste any text with links"
  },
  "where": {
-  "message": "Store link or extension ID"
+  "message": "Search yours, or paste a store link or ID"
  },
  "pick": {
   "message": "Turn a .crx file into a ZIP"
@@ -109,5 +109,17 @@
  },
  "menu_crx": {
   "message": "Save this extension as CRX"
+ },
+ "yours": {
+  "message": "Installed"
+ },
+ "by_hand": {
+  "message": "Not from a store"
+ },
+ "none_found": {
+  "message": "None of yours match."
+ },
+ "save_as": {
+  "message": "Save $1 as $2"
  }
 }

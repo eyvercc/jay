@@ -13,6 +13,9 @@ export function target(text) {
   return null;
 }
 
+/** Which store an installed extension updates from; null if it was loaded by hand or comes from elsewhere. */
+export const storeOf = updateUrl => ({ 'clients2.google.com': 'chrome', 'edge.microsoft.com': 'edge' })[URL.canParse(updateUrl ?? '') ? new URL(updateUrl).hostname : ''] ?? null;
+
 export function address({ id, store }, version) {
   const x = encodeURIComponent(`id=${id}&installsource=ondemand&uc`);
   return store === 'edge'

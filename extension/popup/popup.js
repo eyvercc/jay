@@ -1,7 +1,7 @@
 import * as jay from '../ui/jay.js';
 import { play } from '../ui/sound.js';
 import { find, arrange, write } from '../lib/links.js';
-import { target, unwrap, fileName } from '../lib/crx.js';
+import { target, unwrap, fileName, storeOf } from '../lib/crx.js';
 
 const $ = id => document.getElementById(id), t = (k, ...a) => chrome.i18n.getMessage(k, a.map(String));
 const MODES = ['gather', 'release', 'crack'], CHECKS = ['all', 'markdown', 'once', 'lazy', 'unique', 'group', 'reverse', 'shuffle', 'search'];
@@ -22,6 +22,16 @@ $('text').value = saved.text;
 const [here] = await chrome.tabs.query({ active: true, currentWindow: true });
 const store = target(here?.url ?? '');
 if (store) $('where').value = here.url;
+
+const mine = (await chrome.management.getAll()).filter(x => x.id !== chrome.runtime.id && x.type !== 'theme')
+  .map(x => ({ ...x, store: storeOf(x.updateUrl) })).sort((a, b) => !a.store - !b.store || a.name.localeCompare(b.name));
+const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+function filter(text) {
+  const wanted = plain(text.trim());
+  let shown = 0;
+  mine.forEach((x, i) => { const row = $('list').children[i]; if (row) shown += !(row.hidden = !plain(x.name).includes(wanted)); });
+  document.querySelector('#crack h2').textContent = shown || !mine.length ? t('yours') : t('none_found');
+}
 
 let mode, sure = false;
 function show(next) {
@@ -48,8 +58,10 @@ async function refresh() {
   $('copy').disabled = !tabs;
   $('open').textContent = links ? count('open', links) : t('open_none');
   $('open').disabled = !links;
-  $('crx').disabled = !where;
-  $('zip').disabled = !where || where.store === 'edge';
+  $('found').hidden = !where;
+  $('zip').disabled = where?.store === 'edge';
+  $('crx').disabled = false;
+  filter(where ? '' : $('where').value);
 }
 
 $('copy').onclick = async () => {
@@ -72,15 +84,43 @@ $('open').onclick = async () => {
   refresh();
 };
 
-for (const format of ['zip', 'crx']) $(format).onclick = async () => {
-  const where = target($('where').value);
-  $('zip').disabled = $('crx').disabled = true;
+async function save(where, format, title, buttons) {
+  buttons.forEach(b => { b.disabled = true; });
   say('cracking');
-  const { error } = await chrome.runtime.sendMessage({ do: 'crack', target: where, format, title: where.id === store?.id ? here.title : '' });
+  const { error } = await chrome.runtime.sendMessage({ do: 'crack', target: where, format, title });
   if (error) { sound('error'); say(error === 'unavailable' ? 'unavailable' : 'failed'); }
   else { sound('save'); say('cracked', format.toUpperCase()); jay.crack(svg, format.toUpperCase()); }
-  refresh();
+  buttons.forEach(b => { b.disabled = b.dataset.format === 'zip' && where.store === 'edge'; });
+}
+
+for (const format of ['zip', 'crx']) $(format).onclick = () => {
+  const where = target($('where').value);
+  save(where, format, where.id === store?.id ? here.title : mine.find(x => x.id === where.id)?.name ?? '', [$('zip'), $('crx')]);
 };
+
+// One row per installed extension; the ones a store can't hand over go last, without buttons.
+for (const x of mine) {
+  const row = document.createElement('li'), icon = new Image(32, 32), text = document.createElement('div'), name = document.createElement('b'), note = document.createElement('small');
+  icon.alt = '';
+  icon.src = `chrome://extension-icon/${x.id}/48/0`;
+  name.textContent = name.title = x.name;
+  note.textContent = x.store ? x.version : t('by_hand');
+  text.append(name, note);
+  row.append(icon, text);
+  if (x.store) {
+    const buttons = ['zip', 'crx'].map(format => {
+      const b = document.createElement('button');
+      b.textContent = format.toUpperCase();
+      b.dataset.format = format;
+      b.disabled = format === 'zip' && x.store === 'edge';
+      b.setAttribute('aria-label', t('save_as', x.name, format.toUpperCase()));
+      b.onclick = () => save({ id: x.id, store: x.store }, format, x.name, buttons);
+      return b;
+    });
+    row.append(...buttons);
+  }
+  $('list').append(row);
+}
 
 $('pick').onclick = () => $('file').click();
 $('file').onchange = async () => {

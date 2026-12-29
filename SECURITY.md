@@ -27,6 +27,7 @@ Please don't disclose the vulnerability publicly until a fix has been released.
 - A web page, a tab title or a store page that runs code in Jay's window or background process.
 - A web page or another extension that makes Jay open tabs, download something or read your links.
 - A tab title or a file name that saves outside your Downloads folder, or with another extension than `.zip` or `.crx`.
+- Anything that makes Jay turn off, change or remove another extension.
 - A `.crx` file that breaks out of the converter.
 - The links of your tabs, or the text you pasted, reaching anyone else.
 
@@ -34,7 +35,7 @@ Please don't disclose the vulnerability publicly until a fix has been released.
 
 - What is inside an extension you save. Jay gives you the package as the store sends it: it doesn't check whether it is safe.
 - A page you open on purpose. Look at the links before you open a list from someone you don't trust.
-- What Jay can read. It needs the address and title of your tabs to copy them; the README explains [each permission](README.md#building-from-source).
+- What Jay can read. It needs the address and title of your tabs to copy them, and the names of your extensions to list them; the README explains [each permission](README.md#building-from-source).
 - The text you paste being kept on your computer, unencrypted, so it is there next time. Clear the box to remove it.
 - A store that changed and no longer hands over a file. That is a [normal bug](https://github.com/eyvercc/jay/issues/new).
 - A computer that is already under someone else's control.

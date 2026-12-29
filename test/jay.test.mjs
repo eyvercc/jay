@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { find, arrange, write } from '../extension/lib/links.js';
-import { target, address, unwrap, fileName } from '../extension/lib/crx.js';
+import { target, address, unwrap, fileName, storeOf } from '../extension/lib/crx.js';
 
 const urls = (s, o) => find(s, o).map(i => i.url ?? '?' + i.query);
 const ID = 'ddkjiahejlhfcafbddmgiahcphecmpfh';
@@ -31,6 +31,12 @@ test('knows the stores', () => {
   assert.equal(target(`https://microsoftedge.microsoft.com/addons/detail/x/${ID}`).store, 'edge');
   assert.equal(target(`https://evil.com/detail/${ID}`), null);
   assert.match(address({ id: ID, store: 'chrome' }, '159.0'), /x=id%3Dddk/);
+});
+test('knows where an installed extension came from', () => {
+  assert.equal(storeOf('https://clients2.google.com/service/update2/crx'), 'chrome');
+  assert.equal(storeOf('https://edge.microsoft.com/extensionwebstorebase/v1/crx'), 'edge');
+  assert.equal(storeOf('https://evil.com/clients2.google.com'), null);
+  assert.equal(storeOf(undefined), null);
 });
 test('unwraps CRX2 and CRX3 and refuses the rest', () => {
   const zip = [0x50, 0x4b, 3, 4, 9, 9, 9, 9], head = [0x43, 0x72, 0x32, 0x34];
