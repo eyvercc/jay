@@ -114,7 +114,7 @@ Copying the links of your tabs, opening a list of them and looking inside an ext
 3. Press **Load unpacked** and pick the unzipped folder.
 4. Press `Alt+J` or click the bird.
 
-It needs version 116 or later.
+It needs version 127 or later.
 
 </details>
 
@@ -155,7 +155,7 @@ node --test test/*.test.mjs
 | --- | --- |
 | `extension/lib` | Finding links and reading CRX packages: pure functions, with tests |
 | `extension/bg` | The background worker: opens tabs, downloads and the right-click menu |
-| `extension/popup` | The window you see |
+| `extension/popup` | The panel you see: it floats over the page, or opens as a normal popup |
 | `extension/ui` | The bird, the sounds and the font |
 | `site` | The website; `node site/build.mjs` writes it to `docs` |
 
@@ -171,6 +171,7 @@ node --test test/*.test.mjs
 | `search` | Search the lines that are not links |
 | `storage` | Remember your options and the text you pasted, on your computer |
 | `management` | List your installed extensions so you can save them. Jay never turns them off, changes them or removes them |
+| `activeTab`, `scripting` | Show Jay over the page you are on, only when you click it |
 | `downloads` | Save the ZIP or CRX |
 | `contextMenus` | The right-click menu |
 | `clients2.google.com`, `clients2.googleusercontent.com` | Get the extension from Google's store |
@@ -182,6 +183,7 @@ node --test test/*.test.mjs
 - **Network:** Jay has no server and no analytics. It only contacts Google's or Microsoft's store when you save an extension. The pages you open load as usual.
 - **No delay between tabs:** if a site blocks you for opening many pages, keep **Load when seen** on.
 - **Searches load right away**, also with **Load when seen**.
+- **Square on some pages:** Chrome lets no extension in on its own pages, a new tab or the Chrome Web Store. There Jay opens in Chrome's normal popup, whose corners Chrome draws.
 - **Tabs, not pages:** Gather copies the address of your tabs, not the links inside a page.
 - **What the store hands over:** Jay cannot save an extension the store refuses to give.
 - **Other people's extensions** keep their license. Saving a copy does not let you publish it.

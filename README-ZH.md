@@ -116,7 +116,7 @@
 3. 点击**加载已解压的扩展程序**，选择解压后的文件夹。
 4. 按 `Alt+J` 或点击小鸟图标。
 
-需要 116 或更高版本。
+需要 127 或更高版本。
 
 </details>
 
@@ -157,7 +157,7 @@ node --test test/*.test.mjs
 | --- | --- |
 | `extension/lib` | 查找链接、读取 CRX 包：纯函数，带测试 |
 | `extension/bg` | 后台进程：打开标签页、下载和右键菜单 |
-| `extension/popup` | 你看到的窗口 |
+| `extension/popup` | 你看到的面板：浮在页面上方，或以普通弹窗打开 |
 | `extension/ui` | 小鸟、声音和字体 |
 | `site` | 网站；`node site/build.mjs` 会把它写入 `docs` |
 
@@ -173,6 +173,7 @@ node --test test/*.test.mjs
 | `search` | 搜索不是链接的行 |
 | `storage` | 在你的电脑上记住选项和粘贴的文本 |
 | `management` | 列出已安装的扩展以便保存。Jay 不会停用、更改或删除它们 |
+| `activeTab`、`scripting` | 仅在你点击时，把 Jay 显示在当前页面上方 |
 | `downloads` | 保存 ZIP 或 CRX |
 | `contextMenus` | 右键菜单 |
 | `clients2.google.com`、`clients2.googleusercontent.com` | 从 Google 商店获取扩展 |
@@ -184,6 +185,7 @@ node --test test/*.test.mjs
 - **网络：** Jay 没有服务器，也没有统计分析。只有在你保存扩展时才会连接 Google 或 Microsoft 的商店。你打开的页面照常加载。
 - **标签页之间没有延迟：** 如果网站因打开过多页面而屏蔽你，请保持 **Load when seen** 开启。
 - **搜索会立即加载**，即使开启了 **Load when seen**。
+- **某些页面上是方角：** Chrome 不允许扩展进入它自己的页面、新标签页和 Chrome 应用商店。在这些页面，Jay 会以 Chrome 的普通弹窗打开，边角由 Chrome 绘制。
 - **是标签页，不是页面内容：** Gather 复制的是标签页的地址，而不是页面里的链接。
 - **取决于商店：** 商店不提供的扩展，Jay 无法保存。
 - **他人的扩展**保留其自身许可证。保存副本不代表你可以发布它。

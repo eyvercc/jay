@@ -32,6 +32,57 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
   return true;
 });
 
+// Chrome draws its popup as a square window that nothing can round, so Jay floats over the page instead.
+// Where Chrome lets no extension in (its own pages, the store) the normal popup opens.
+chrome.action.onClicked.addListener(async tab => {
+  const token = crypto.randomUUID();
+  await chrome.storage.session.set({ panel: token });
+  try {
+    const [{ result }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: float, args: [chrome.runtime.getURL('popup/popup.html') + '?panel=' + token] });
+    if (result) return;
+  } catch { /* a page extensions can't touch */ }
+  await chrome.action.setPopup({ tabId: tab.id, popup: 'popup/popup.html' });
+  try { await chrome.action.openPopup({ windowId: tab.windowId }); }
+  finally { await chrome.action.setPopup({ tabId: tab.id, popup: '' }); }
+});
+
+/** Runs in the page. Shows the panel, or hides it if it was open. False if the page didn't let it load. */
+function float(url) {
+  if (globalThis.jayClose) { globalThis.jayClose(); return true; }
+  return new Promise(done => {
+    const host = document.createElement('div'), frame = document.createElement('iframe'), off = new AbortController(), { signal } = off;
+    host.popover = 'manual';
+    host.style.cssText = 'all:initial;position:fixed;inset:12px 12px auto auto;width:380px;height:0;margin:0;padding:0;border:0;background:none;overflow:visible;opacity:0;color-scheme:light dark';
+    // Chrome freezes frames with no size, so it starts tall and unseen until it says how tall it is
+    frame.style.cssText = 'display:block;width:380px;height:367px;max-height:calc(100vh - 24px);border:0;border-radius:28px;color-scheme:light dark;box-shadow:0 24px 60px -12px #050914a6,0 4px 14px #05091440';
+    frame.allow = 'clipboard-write';
+    frame.title = 'Jay';
+    frame.src = url;
+    const close = globalThis.jayClose = () => { off.abort(); delete globalThis.jayClose; host.remove(); };
+    const late = setTimeout(() => { close(); done(false); }, 2500);
+    addEventListener('message', e => {
+      if (e.source !== frame.contentWindow || e.origin !== new URL(url).origin) return;
+      if (e.data.close) return close();
+      frame.style.height = e.data.height + 'px';
+      if (host.style.opacity !== '0') return;
+      clearTimeout(late);
+      host.style.opacity = 1;
+      frame.focus();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        frame.style.transformOrigin = '88% 0';
+        frame.animate([{ opacity: 0, transform: 'translateY(-10px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,1.2,.4,1)' });
+      }
+      done(true);
+    }, { signal });
+    addEventListener('pointerdown', close, { signal, capture: true }); // presses inside the frame never reach the page
+    addEventListener('keydown', e => e.key === 'Escape' && close(), { signal, capture: true });
+    document.addEventListener('visibilitychange', () => document.hidden && close(), { signal });
+    host.attachShadow({ mode: 'closed' }).append(frame);
+    document.documentElement.append(host);
+    host.showPopover();
+  });
+}
+
 async function release(items, { lazy, group } = {}) {
   const ids = [];
   let failed = 0;

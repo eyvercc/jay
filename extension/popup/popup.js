@@ -3,6 +3,17 @@ import { play } from '../ui/sound.js';
 import { find, arrange, write } from '../lib/links.js';
 import { target, unwrap, fileName, storeOf } from '../lib/crx.js';
 
+// A page could put this file in a frame of its own to steal clicks: only the frame the worker just opened may run.
+const floating = window !== top;
+if (floating) {
+  const { panel } = await chrome.storage.session.get('panel');
+  await chrome.storage.session.remove('panel');
+  if (!panel || new URLSearchParams(location.search).get('panel') !== panel) throw new Error('Not opened by Jay');
+  const tell = data => parent.postMessage(data, '*'); // carries only a height or "close"
+  new ResizeObserver(() => tell({ height: document.body.offsetHeight })).observe(document.body);
+  addEventListener('keydown', e => e.key === 'Escape' && tell({ close: true }));
+}
+
 const $ = id => document.getElementById(id), t = (k, ...a) => chrome.i18n.getMessage(k, a.map(String));
 const MODES = ['gather', 'release', 'crack'], CHECKS = ['all', 'markdown', 'once', 'lazy', 'unique', 'group', 'reverse', 'shuffle', 'search'];
 document.documentElement.lang = chrome.i18n.getUILanguage();
@@ -64,9 +75,21 @@ async function refresh() {
   filter(where ? '' : $('where').value);
 }
 
+// Some sites forbid the clipboard to every frame; the old command still works there.
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const area = document.createElement('textarea');
+  area.value = text;
+  document.body.append(area);
+  area.select();
+  const ok = document.execCommand('copy');
+  area.remove();
+  return ok;
+}
+
 $('copy').onclick = async () => {
   const tabs = await gathered();
-  try { await navigator.clipboard.writeText(write(tabs, $('markdown').checked)); } catch { sound('error'); return say('failed'); }
+  if (!await copy(write(tabs, $('markdown').checked))) { sound('error'); return say('failed'); }
   sound('copy');
   $('say').textContent = count('gathered', tabs.length);
   jay.gather(svg, tabs.length);

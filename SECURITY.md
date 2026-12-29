@@ -25,6 +25,7 @@ Please don't disclose the vulnerability publicly until a fix has been released.
 
 - A pasted text or a selection that makes Jay open a `javascript:` or `data:` address, or run code.
 - A web page, a tab title or a store page that runs code in Jay's window or background process.
+- A web page that puts Jay in a frame of its own, or reads what Jay's floating panel shows.
 - A web page or another extension that makes Jay open tabs, download something or read your links.
 - A tab title or a file name that saves outside your Downloads folder, or with another extension than `.zip` or `.crx`.
 - Anything that makes Jay turn off, change or remove another extension.

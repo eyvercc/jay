@@ -114,7 +114,7 @@ Copiar los enlaces de tus pestañas, abrir una lista de ellos y mirar dentro de 
 3. Pulsa **Cargar descomprimida** y elige la carpeta.
 4. Pulsa `Alt+J` o haz clic en el pájaro.
 
-Necesita la versión 116 o posterior.
+Necesita la versión 127 o posterior.
 
 </details>
 
@@ -155,7 +155,7 @@ node --test test/*.test.mjs
 | --- | --- |
 | `extension/lib` | Buscar enlaces y leer paquetes CRX: funciones puras, con pruebas |
 | `extension/bg` | El proceso de fondo: abre pestañas, descarga y pone el menú del clic derecho |
-| `extension/popup` | La ventana que ves |
+| `extension/popup` | El panel que ves: flota sobre la página o se abre como ventana normal |
 | `extension/ui` | El pájaro, los sonidos y la letra |
 | `site` | La web; `node site/build.mjs` la escribe en `docs` |
 
@@ -171,6 +171,7 @@ node --test test/*.test.mjs
 | `search` | Buscar las líneas que no son enlaces |
 | `storage` | Recordar tus opciones y el texto que pegaste, en tu computador |
 | `management` | Mostrar tus extensiones instaladas para guardarlas. Jay nunca las apaga, cambia ni quita |
+| `activeTab`, `scripting` | Mostrar a Jay sobre la página en la que estás, solo cuando haces clic en él |
 | `downloads` | Guardar el ZIP o el CRX |
 | `contextMenus` | El menú del clic derecho |
 | `clients2.google.com`, `clients2.googleusercontent.com` | Traer la extensión de la tienda de Google |
@@ -182,6 +183,7 @@ node --test test/*.test.mjs
 - **Red:** Jay no tiene servidor ni analítica. Solo contacta con la tienda de Google o de Microsoft cuando guardas una extensión. Las páginas que abres cargan como siempre.
 - **Sin espera entre pestañas:** si una web te bloquea por abrir muchas páginas, deja activado **Cargar al verla**.
 - **Las búsquedas cargan enseguida**, también con **Cargar al verla**.
+- **Cuadrada en algunas páginas:** Chrome no deja entrar a ninguna extensión en sus propias páginas, en una pestaña nueva ni en la Chrome Web Store. Ahí Jay se abre en la ventana normal de Chrome, que dibuja las esquinas a su manera.
 - **Pestañas, no páginas:** Recoger copia la dirección de tus pestañas, no los enlaces que hay dentro de una página.
 - **Lo que la tienda entrega:** Jay no puede guardar una extensión que la tienda no da.
 - **Las extensiones ajenas** conservan su licencia. Guardar una copia no te permite publicarla.
