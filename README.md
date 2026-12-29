@@ -13,7 +13,7 @@
   <p>
     <a href="https://eyver.top/jay/">Website</a> ·
     <a href="https://github.com/eyvercc/jay/releases/latest/download/jay.zip">Download</a> ·
-    <a href="https://eyver.top/jay/#film">Watch the film</a> ·
+    <a href="https://eyver.top/p/jay/">Watch the film</a> ·
     <a href="#features">Features</a> ·
     <a href="#installation">Installation</a> ·
     <a href="#building-from-source">Building from source</a> ·
@@ -101,8 +101,8 @@ Copying the links of your tabs, opening a list of them and looking inside an ext
 </p>
 
 <p align="center">
-  <a href="https://eyver.top/jay/#film"><img src="docs/film-en.jpg" alt="Watch the film" width="100%"></a>
-  <br><a href="https://eyver.top/jay/#film">▶ Watch the film</a>
+  <a href="https://eyver.top/p/jay/"><img src="docs/film-en.jpg" alt="Watch the film" width="100%"></a>
+  <br><a href="https://eyver.top/p/jay/">▶ Watch the film</a>
 </p>
 
 ## Installation

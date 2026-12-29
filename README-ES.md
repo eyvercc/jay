@@ -13,7 +13,7 @@
   <p>
     <a href="https://eyver.top/jay/es/">Web</a> ·
     <a href="https://github.com/eyvercc/jay/releases/latest/download/jay.zip">Descargar</a> ·
-    <a href="https://eyver.top/jay/es/#film">Ver el video</a> ·
+    <a href="https://eyver.top/p/jay/">Ver el video</a> ·
     <a href="#funciones">Funciones</a> ·
     <a href="#instalación">Instalación</a> ·
     <a href="#compilar-desde-el-código">Compilar desde el código</a> ·
@@ -101,8 +101,8 @@ Copiar los enlaces de tus pestañas, abrir una lista de ellos y mirar dentro de 
 </p>
 
 <p align="center">
-  <a href="https://eyver.top/jay/es/#film"><img src="docs/film-es.jpg" alt="Ver el video" width="100%"></a>
-  <br><a href="https://eyver.top/jay/es/#film">▶ Ver el video</a>
+  <a href="https://eyver.top/p/jay/"><img src="docs/film-es.jpg" alt="Ver el video" width="100%"></a>
+  <br><a href="https://eyver.top/p/jay/">▶ Ver el video</a>
 </p>
 
 ## Instalación
