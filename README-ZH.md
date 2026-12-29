@@ -11,9 +11,9 @@
   </p>
 
   <p>
-    <a href="https://eyvercc.github.io/jay/">网站</a> ·
+    <a href="https://eyver.top/jay/">网站</a> ·
     <a href="https://github.com/eyvercc/jay/releases/latest/download/jay.zip">下载</a> ·
-    <a href="https://eyvercc.github.io/jay/#film">观看视频</a> ·
+    <a href="https://eyver.top/jay/#film">观看视频</a> ·
     <a href="#功能">功能</a> ·
     <a href="#安装">安装</a> ·
     <a href="#从源码构建">从源码构建</a> ·
@@ -103,8 +103,8 @@
 </p>
 
 <p align="center">
-  <a href="https://eyvercc.github.io/jay/#film"><img src="docs/film-en.jpg" alt="观看视频" width="100%"></a>
-  <br><a href="https://eyvercc.github.io/jay/#film">▶ 观看视频</a>
+  <a href="https://eyver.top/jay/#film"><img src="docs/film-en.jpg" alt="观看视频" width="100%"></a>
+  <br><a href="https://eyver.top/jay/#film">▶ 观看视频</a>
 </p>
 
 ## 安装

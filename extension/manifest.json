@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Jay",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "__MSG_description__",
   "default_locale": "en",
   "minimum_chrome_version": "127",
-  "homepage_url": "https://eyvercc.github.io/jay/",
+  "homepage_url": "https://eyver.top/jay/",
   "permissions": ["tabs", "tabGroups", "storage", "downloads", "contextMenus", "search", "management", "activeTab", "scripting"],
   "host_permissions": ["https://clients2.google.com/service/update2/crx*", "https://clients2.googleusercontent.com/crx/*"],
   "web_accessible_resources": [{ "resources": ["popup/popup.html"], "matches": ["<all_urls>"] }],

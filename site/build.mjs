@@ -1,7 +1,7 @@
 // Writes docs/ (English, and Spanish in es/) from the texts below: node site/build.mjs
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 const root = new URL('..', import.meta.url), at = p => new URL(p, root);
-const REPO = 'https://github.com/eyvercc/jay', SITE = 'https://eyvercc.github.io/jay/', ZIP = REPO + '/releases/latest/download/jay.zip';
+const REPO = 'https://github.com/eyvercc/jay', SITE = 'https://eyver.top/jay/', ZIP = REPO + '/releases/latest/download/jay.zip';
 const ISSUES = 'https://github.com/htrinter/Open-Multiple-URLs/issues/';
 
 const T = {
@@ -85,7 +85,7 @@ const page = (l, t, up) => `<!doctype html>
     <figure><blockquote cite="${ISSUES}44">${t.q2}</blockquote><figcaption><a href="${ISSUES}44">${t.q2by}</a></figcaption><p>${t.a2}</p></figure></div></section>
   <section><h2>${t.lH}</h2><ul class="limits">${t.limits.map(x => `<li>${x}</li>`).join('')}</ul><p class="lead">${t.pP}</p></section>
   <section id="install"><h2>${t.iH}</h2><ol class="steps">${t.steps.map(x => `<li>${x}</li>`).join('')}</ol><div class="actions"><a class="go" href="${ZIP}">${t.dl}</a><a href="${REPO}">${t.src}</a></div></section>
-  <footer><span>${t.by} <a href="https://eyvercc.github.io/">eyvercc</a></span><a href="${REPO}/blob/main/LICENSE">MIT</a><a href="${up}gabarito-OFL.txt">${t.thanks}</a><a href="${up}liquid-glass-LICENSE.txt">Liquid Glass, MIT</a><a href="${REPO}/blob/main/README${l === 'es' ? '-ES' : ''}.md#${l === 'es' ? 'agradecimientos' : 'acknowledgements'}">${t.music}</a></footer>
+  <footer><span>${t.by} <a href="https://eyver.top/">eyvercc</a></span><a href="${REPO}/blob/main/LICENSE">MIT</a><a href="${up}gabarito-OFL.txt">${t.thanks}</a><a href="${up}liquid-glass-LICENSE.txt">Liquid Glass, MIT</a><a href="${REPO}/blob/main/README${l === 'es' ? '-ES' : ''}.md#${l === 'es' ? 'agradecimientos' : 'acknowledgements'}">${t.music}</a></footer>
 </div>
 </main>
 <script type="module" src="${up}page.js"></script>
